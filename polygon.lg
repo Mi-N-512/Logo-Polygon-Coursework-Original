@@ -1,0 +1,15 @@
+; Recursive procedure that draws one side, turns, and calls itself to complete the polygon
+TO draw_poly :side :len :count
+  IF :count = 0 [STOP]
+  FORWARD :len
+  RIGHT 360 / :side
+  draw_poly :side :len :count - 1
+END
+
+; Main procedure
+TO polygon :sides :length
+  draw_poly :sides :length :sides
+END
+
+; To run
+; env -i HOME=$HOME TERM=$TERM DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY PATH=/usr/bin:/bin ucblogo polygon.lg
